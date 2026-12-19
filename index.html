@@ -99,6 +99,287 @@ body:before{background:radial-gradient(ellipse at 50% 42%,rgba(94,126,190,.13),t
 .install-btn{border:1px solid rgba(170,195,255,.42);border-radius:999px;padding:11px 17px;background:linear-gradient(135deg,#668cf3,#526ed5);color:#fff;font-size:13px;font-weight:650;box-shadow:0 6px 22px rgba(73,111,225,.22)}
 .install-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
 @media(max-width:520px){.top{padding:0 14px}.top-actions{gap:8px}.install-btn{font-size:11px;padding:10px 12px}}
+
+
+/* MeClock — Apple-inspired macOS glass design */
+:root{
+  --fg:#f5f7fc;
+  --muted:#aebbd0;
+  --glass:rgba(29,39,60,.42);
+  --line:rgba(230,240,255,.17);
+  color-scheme:dark;
+}
+html{min-height:100%;background:#080d19}
+body{
+  min-height:100vh;
+  color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(103,145,215,.42),transparent 42%),
+    radial-gradient(ellipse at 6% 70%,rgba(55,88,145,.18),transparent 38%),
+    radial-gradient(ellipse at 96% 78%,rgba(111,77,155,.16),transparent 36%),
+    linear-gradient(145deg,#080d18 0%,#121d31 50%,#090e1b 100%);
+  background-attachment:fixed;
+  letter-spacing:-.012em;
+}
+body:before{
+  background:
+    linear-gradient(120deg,rgba(5,9,18,.16),rgba(5,9,18,.03)),
+    radial-gradient(ellipse at 50% 44%,rgba(195,218,255,.055),transparent 62%);
+  pointer-events:none;
+}
+.top{
+  width:min(1440px,100%);
+  height:86px;
+  margin:0 auto;
+  padding:0 clamp(20px,4vw,54px);
+}
+.brand{
+  font-size:22px;
+  line-height:1;
+  font-weight:720;
+  letter-spacing:-.055em;
+}
+.tag{
+  margin-top:7px;
+  color:rgba(197,211,235,.65);
+  font-size:9px;
+  letter-spacing:.22em;
+  font-weight:600;
+}
+.top-actions{gap:10px}
+.hex{
+  width:44px;
+  height:44px;
+  border:1px solid rgba(235,243,255,.2);
+  border-radius:50%;
+  background:rgba(225,235,255,.085);
+  color:#eef4ff;
+  font-size:22px;
+  box-shadow:0 8px 28px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(28px) saturate(165%);
+  backdrop-filter:blur(28px) saturate(165%);
+  transition:background .22s ease,border-color .22s ease,transform .22s ease;
+}
+.hex:hover{
+  background:rgba(225,235,255,.16);
+  border-color:rgba(235,243,255,.32);
+  transform:rotate(12deg);
+}
+.install-btn{
+  min-height:42px;
+  padding:0 18px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;
+  background:linear-gradient(180deg,#8db4ff,#5c83e8);
+  color:white;
+  font-size:13px;
+  font-weight:650;
+  letter-spacing:-.01em;
+  box-shadow:0 8px 24px rgba(69,112,220,.28),inset 0 1px rgba(255,255,255,.28);
+}
+.install-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+main{
+  width:min(1320px,92vw);
+  height:calc(100vh - 128px);
+  min-height:590px;
+  margin:0 auto 18px;
+}
+.panel{
+  width:min(340px,32vw);
+  min-height:196px;
+  padding:26px;
+  border:1px solid rgba(231,241,255,.17);
+  border-radius:30px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 48%,rgba(115,145,190,.055)),
+    rgba(23,34,55,.48);
+  -webkit-backdrop-filter:blur(34px) saturate(165%);
+  backdrop-filter:blur(34px) saturate(165%);
+  box-shadow:
+    0 26px 80px rgba(0,0,0,.28),
+    0 2px 8px rgba(0,0,0,.12),
+    inset 0 1px rgba(255,255,255,.16),
+    inset 0 -1px rgba(255,255,255,.035);
+}
+.weather-panel{left:0;bottom:10px}
+.timer-panel{right:0;bottom:10px}
+.side-title{
+  color:rgba(203,218,242,.74);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.18em;
+}
+.clock{
+  top:38%;
+  padding:32px 12px;
+  filter:drop-shadow(0 14px 34px rgba(0,0,0,.14));
+}
+.time{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif!important;
+  font-size:clamp(82px,11.8vw,150px);
+  line-height:1;
+  font-weight:230!important;
+  letter-spacing:-.095em!important;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 8px 42px rgba(0,0,0,.24),0 0 1px rgba(255,255,255,.25);
+  font-feature-settings:"tnum";
+  white-space:nowrap;
+}
+.date{
+  margin-top:23px;
+  color:rgba(223,232,248,.78);
+  font-size:clamp(14px,1.65vw,18px);
+  font-weight:480;
+  letter-spacing:.015em;
+}
+.stopwatch{
+  margin:23px 0 20px;
+  font-size:clamp(32px,3.4vw,43px);
+  font-weight:260;
+  letter-spacing:-.055em;
+  font-variant-numeric:tabular-nums;
+  color:#f2f6ff;
+}
+.weather-main{margin:16px 0 0;font-size:38px;filter:drop-shadow(0 3px 12px rgba(255,255,255,.15))}
+.weather-temp{
+  margin-top:2px;
+  font-size:clamp(38px,4vw,48px);
+  font-weight:250;
+  letter-spacing:-.075em;
+  line-height:1.1;
+}
+.weather-desc{margin-top:6px;color:rgba(232,239,250,.86);font-size:14px}
+.weather-meta{margin-top:13px;color:rgba(190,205,227,.72);font-size:11px;line-height:1.75}
+.actions{gap:9px}
+.btn{
+  min-height:40px;
+  padding:0 17px;
+  border:1px solid rgba(237,244,255,.16);
+  border-radius:999px;
+  background:rgba(245,249,255,.085);
+  color:#f4f7fd;
+  font-size:13px;
+  font-weight:600;
+  box-shadow:inset 0 1px rgba(255,255,255,.1);
+  transition:background .2s ease,transform .2s ease,border-color .2s ease;
+}
+.btn:hover{
+  background:rgba(245,249,255,.16);
+  border-color:rgba(237,244,255,.28);
+  transform:translateY(-1px);
+}
+.btn.primary{
+  border-color:rgba(139,174,255,.5);
+  background:linear-gradient(180deg,#7fa8ff,#5c80e8);
+  color:#fff;
+  box-shadow:0 7px 20px rgba(70,111,219,.25),inset 0 1px rgba(255,255,255,.28);
+}
+.settings{
+  right:max(18px,calc((100vw - 1440px)/2 + 26px));
+  top:94px;
+  width:min(390px,calc(100vw - 28px));
+  max-height:calc(100dvh - 112px);
+  padding:25px;
+  border:1px solid rgba(235,243,255,.2);
+  border-radius:30px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025)),
+    rgba(16,25,42,.82);
+  -webkit-backdrop-filter:blur(38px) saturate(170%);
+  backdrop-filter:blur(38px) saturate(170%);
+  box-shadow:0 30px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.15);
+}
+.settings h2{
+  margin:0 0 20px;
+  font-size:20px;
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:-.04em;
+}
+.setting{margin:19px 0}
+.setting label{
+  margin-bottom:9px;
+  color:rgba(204,218,239,.78);
+  font-size:12px;
+  font-weight:650;
+  letter-spacing:.005em;
+}
+.setting select,.setting input[type=number]{
+  min-height:44px;
+  padding:0 14px;
+  border:1px solid rgba(231,241,255,.16);
+  border-radius:14px;
+  background:rgba(239,246,255,.085);
+  color:#f6f8fd;
+  font-size:13px;
+  outline:none;
+  box-shadow:inset 0 1px rgba(255,255,255,.07);
+}
+.setting select:focus,.setting input[type=number]:focus{
+  border-color:rgba(132,171,255,.7);
+  box-shadow:0 0 0 3px rgba(111,151,242,.17);
+}
+.setting select option{background:#172238;color:#f5f7fc}
+.wallpapers{gap:9px}
+.wall{
+  min-height:58px;
+  padding:10px 6px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:15px;
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  text-shadow:0 1px 5px rgba(0,0,0,.45);
+  box-shadow:inset 0 1px rgba(255,255,255,.18),0 5px 16px rgba(0,0,0,.12);
+  transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
+}
+.wall:hover{
+  transform:translateY(-2px) scale(1.015);
+  filter:brightness(1.12);
+  box-shadow:inset 0 1px rgba(255,255,255,.24),0 9px 20px rgba(0,0,0,.2);
+}
+.upload{margin-top:12px}
+.note{color:rgba(184,201,226,.68);font-size:11px;line-height:1.6}
+.seo-content{color:rgba(191,206,230,.68)}
+.seo-content h1{color:rgba(229,237,250,.9);font-weight:650;letter-spacing:-.035em}
+.seo-content p{line-height:1.75}
+footer{color:rgba(177,194,222,.6);font-size:10px;letter-spacing:.045em;padding-bottom:24px}
+@media(max-width:800px){
+  .top{height:76px;padding:0 18px}
+  main{width:min(620px,92vw);height:auto;min-height:unset;display:flex;flex-direction:column;gap:15px;padding:6px 0 22px}
+  .clock{position:relative;left:auto;top:auto;transform:none;order:0;width:100%;margin:3vh 0 2vh;padding:36px 0 30px}
+  .time{font-size:clamp(62px,16vw,112px);letter-spacing:-.09em!important}
+  .date{margin-top:16px;font-size:15px}
+  .panel{position:relative;left:auto;right:auto;bottom:auto;width:100%;min-height:unset;border-radius:27px;padding:23px}
+  .weather-panel{order:1}.timer-panel{order:2}
+  .weather-main{font-size:34px;margin-top:12px}
+  .weather-temp{font-size:40px}
+  .stopwatch{font-size:36px;margin:17px 0}
+  .settings{top:84px;right:14px;max-height:calc(100dvh - 98px);padding:22px}
+  .wall{min-height:54px}
+  .seo-content{margin-top:8px}
+}
+@media(max-width:420px){
+  .tag{font-size:8px;letter-spacing:.16em}
+  .install-btn{min-height:38px;padding:0 13px;font-size:11px}
+  .hex{width:40px;height:40px}
+  .wallpapers{gap:7px}
+  .wall{min-height:50px;font-size:9px}
+}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  .panel,.settings{background:rgba(17,27,46,.95)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .panel{animation:glass-arrive .7s cubic-bezier(.2,.75,.25,1) both}
+  .weather-panel{animation-delay:.06s}.timer-panel{animation-delay:.12s}
+  @keyframes glass-arrive{from{opacity:.75;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){
+  .panel{animation:none!important}
+  *,*:before,*:after{scroll-behavior:auto!important}
+}
+
 </style>
 </head>
 <body>
