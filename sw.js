@@ -1,4 +1,4 @@
-const CACHE = 'meclock-v3';
+const CACHE = 'meclock-v4';
 const APP_SHELL = [
   './',
   './index.html',
