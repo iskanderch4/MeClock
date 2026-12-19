@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iskanderch4.github.io/MeClock/sitemap.xml
