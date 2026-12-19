@@ -59,12 +59,14 @@ main{width:min(1200px,94vw);height:calc(100vh - 125px);min-height:560px;margin:0
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .date{font-size:clamp(16px,2vw,21px);color:#d8def0;margin-top:20px;letter-spacing:.08em}
 .weather-main{font-size:42px;margin:20px 0 4px}.weather-temp{font-size:38px;font-weight:300}.weather-desc{color:var(--muted);margin-top:4px}.weather-meta{font-size:13px;color:var(--muted);margin-top:20px;line-height:1.8}
-.settings{position:fixed;z-index:5;right:22px;top:86px;width:min(340px,calc(100vw - 32px));padding:22px;background:rgba(13,19,37,.76);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(24px);box-shadow:0 20px 70px #0008;transform:translateY(-12px) scale(.96);opacity:0;pointer-events:none;transition:.28s}
+.settings{position:fixed;z-index:5;right:22px;top:86px;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 108px);overflow-y:auto;overscroll-behavior:contain;padding:22px;background:rgba(13,19,37,.76);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(24px);box-shadow:0 20px 70px #0008;transform:translateY(-12px) scale(.96);opacity:0;pointer-events:none;transition:.28s}
 .settings.show{transform:translateY(0) scale(1);opacity:1;pointer-events:auto}
 .settings h2{font-size:18px;margin:0 0 18px}.setting{margin:16px 0}.setting label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
 .setting select,.setting input[type=number]{width:100%;padding:11px;border-radius:11px;border:1px solid var(--line);background:#18223b;color:white}
 .wallpapers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wall{border:1px solid var(--line);border-radius:10px;padding:10px 5px;font-size:11px;background:linear-gradient(135deg,#243f72,#6a3c70);min-height:54px}.wall:nth-child(2){background:linear-gradient(135deg,#9c1938,#17172c)}.wall:nth-child(3){background:linear-gradient(135deg,#d46b36,#222b52)}
 .wall:nth-child(4){background:linear-gradient(135deg,#111,#555)}.wall:nth-child(5){background:linear-gradient(135deg,#173d39,#6a7e91)}.wall:nth-child(6){background:linear-gradient(135deg,#342060,#15152a)}
+.wall:nth-child(7){background:linear-gradient(135deg,#05364a,#0b96b5)}.wall:nth-child(8){background:linear-gradient(135deg,#f58a56,#7a345f)}.wall:nth-child(9){background:linear-gradient(135deg,#50253f,#e98dba)}.wall:nth-child(10){background:linear-gradient(135deg,#0c5b49,#9ac77b)}.wall:nth-child(11){background:linear-gradient(135deg,#27165c,#ec4f9b)}.wall:nth-child(12){background:linear-gradient(135deg,#b7d8ee,#435d83)}
+.wall:nth-child(13){background:linear-gradient(135deg,#133e2b,#9bbf78)}.wall:nth-child(14){background:linear-gradient(135deg,#451b25,#ec663e)}.wall:nth-child(15){background:linear-gradient(135deg,#c5cbd5,#4b596d)}.wall:nth-child(16){background:linear-gradient(135deg,#071b4c,#64a6d9)}.wall:nth-child(17){background:linear-gradient(135deg,#554179,#d7b9f2)}.wall:nth-child(18){background:linear-gradient(135deg,#e3a65a,#70472d)}
 .upload{display:block;width:100%;font-size:12px;color:var(--muted);margin-top:10px}
 .note{font-size:11px;color:var(--muted);line-height:1.5}
 footer{text-align:center;color:#aab4ce;font-size:11px;padding:0 15px 25px}
@@ -123,9 +125,15 @@ body:before{background:radial-gradient(ellipse at 50% 42%,rgba(94,126,190,.13),t
  <h2>Настройки MeClock</h2>
  <div class="setting"><label>Обои — выбери стиль</label><div class="wallpapers">
   <button class="wall" data-wall="gta">GTA VI</button><button class="wall" data-wall="marvel">Marvel</button><button class="wall" data-wall="dusk">Neon City</button><button class="wall" data-wall="dark">Midnight</button><button class="wall" data-wall="aurora">Aurora</button><button class="wall" data-wall="purple">Cosmos</button>
+  <button class="wall" data-wall="ocean">Deep Ocean</button><button class="wall" data-wall="sunset">Sunset</button><button class="wall" data-wall="rose">Rose Glow</button><button class="wall" data-wall="emerald">Emerald</button><button class="wall" data-wall="synth">Synthwave</button><button class="wall" data-wall="ice">Arctic</button>
+  <button class="wall" data-wall="forest">Forest</button><button class="wall" data-wall="volcano">Volcano</button><button class="wall" data-wall="silver">Silver</button><button class="wall" data-wall="bluehour">Blue Hour</button><button class="wall" data-wall="lavender">Lavender</button><button class="wall" data-wall="desert">Desert</button>
  </div><input class="upload" id="wallUpload" type="file" accept="image/*" aria-label="Загрузить свои обои"></div>
- <div class="setting"><label for="language" data-i18n="languageLabel">Язык</label><select id="language"><option value="ru">Русский</option><option value="en">English</option><option value="uz">O‘zbekcha</option></select></div>
- <div class="setting"><label for="fontStyle">Стиль цифр</label><select id="fontStyle"><option value="modern">Modern</option><option value="classic">Classic</option><option value="mono">Digital / Mono</option><option value="rounded">Rounded</option><option value="thin">Thin</option></select></div>
+ <div class="setting"><label for="language" data-i18n="languageLabel">Язык</label><select id="language"><option value="ru">Русский</option><option value="en">English</option><option value="uz">O‘zbekcha</option><option value="es">Español</option><option value="de">Deutsch</option><option value="tr">Türkçe</option><option value="fr">Français</option><option value="ar">العربية</option></select></div>
+ <div class="setting"><label for="fontStyle">Стиль цифр</label><select id="fontStyle">
+<option value="modern">Modern</option><option value="classic">Classic</option><option value="mono">Digital / Mono</option><option value="rounded">Rounded</option><option value="thin">Thin</option>
+<option value="serif">Elegant Serif</option><option value="digital">Digital LED</option><option value="pixel">Pixel</option><option value="futuristic">Future</option><option value="bold">Bold</option>
+<option value="minimal">Minimal</option><option value="soft">Soft Round</option><option value="terminal">Terminal</option><option value="typewriter">Typewriter</option><option value="wide">Wide</option>
+</select></div>
  <div class="setting"><label>Изменить время на часах</label><div class="actions"><input id="hour" type="number" min="0" max="23" placeholder="Часы" style="width:45%"><input id="minute" type="number" min="0" max="59" placeholder="Минуты" style="width:45%"></div><button class="btn primary" id="applyTime" style="margin-top:9px">Установить время</button><button class="btn" id="realTime" style="margin-top:9px">Вернуть настоящее</button></div>
  <p class="note">Настройка времени меняет только отображение в MeClock, а не системные часы устройства.</p>
 </aside>
@@ -163,7 +171,12 @@ window.addEventListener('appinstalled',()=>{
 const translations={
  ru:{timerTitle:'Секундомер',weatherTitle:'Погода рядом',languageLabel:'Язык',start:'Старт',stop:'Стоп',resume:'Продолжить',reset:'Сброс',settingsTitle:'Настройки MeClock',wallLabel:'Обои — выбери стиль',fontLabel:'Стиль цифр',timeLabel:'Изменить время на часах',apply:'Установить время',real:'Вернуть настоящее',note:'Настройка времени меняет только отображение в MeClock, а не системные часы устройства.',weatherLoading:'Определяем погоду…',weatherPermission:'Разреши доступ к местоположению для точного прогноза.',weatherFail:'Не удалось загрузить погоду',weatherInternet:'Проверь подключение к интернету.',clear:'Ясно',mostly:'Преимущественно ясно',partly:'Переменная облачность',cloudy:'Пасмурно',fog:'Туман',drizzle:'Лёгкая морось',rain:'Дождь',snow:'Снег',storm:'Гроза',feels:'Ощущается как',humidity:'Влажность',wind:'Ветер',location:'Твоё местоположение',tashkent:'Ташкент · примерный прогноз'},
  en:{timerTitle:'Stopwatch',weatherTitle:'Weather nearby',languageLabel:'Language',start:'Start',stop:'Pause',resume:'Resume',reset:'Reset',settingsTitle:'MeClock Settings',wallLabel:'Wallpapers — choose a style',fontLabel:'Digit style',timeLabel:'Change clock time',apply:'Set time',real:'Use real time',note:'This changes only the time shown in MeClock, not your device clock.',weatherLoading:'Loading weather…',weatherPermission:'Allow location access for a local forecast.',weatherFail:'Could not load weather',weatherInternet:'Check your internet connection.',clear:'Clear',mostly:'Mostly clear',partly:'Partly cloudy',cloudy:'Overcast',fog:'Fog',drizzle:'Light drizzle',rain:'Rain',snow:'Snow',storm:'Thunderstorm',feels:'Feels like',humidity:'Humidity',wind:'Wind',location:'Your location',tashkent:'Tashkent · approximate forecast'},
- uz:{timerTitle:'Sekundomer',weatherTitle:'Yaqin atrofdagi ob-havo',languageLabel:'Til',start:'Boshlash',stop:'To‘xtatish',resume:'Davom etish',reset:'Qayta tiklash',settingsTitle:'MeClock sozlamalari',wallLabel:'Fon rasmlari — uslubni tanlang',fontLabel:'Raqamlar uslubi',timeLabel:'Soat vaqtini o‘zgartirish',apply:'Vaqtni o‘rnatish',real:'Haqiqiy vaqt',note:'Bu faqat MeClock ichidagi vaqtni o‘zgartiradi, qurilma soatini emas.',weatherLoading:'Ob-havo yuklanmoqda…',weatherPermission:'Mahalliy ob-havo uchun joylashuvga ruxsat bering.',weatherFail:'Ob-havoni yuklab bo‘lmadi',weatherInternet:'Internet aloqasini tekshiring.',clear:'Ochiq',mostly:'Asosan ochiq',partly:'O‘zgaruvchan bulutli',cloudy:'Bulutli',fog:'Tuman',drizzle:'Mayda yomg‘ir',rain:'Yomg‘ir',snow:'Qor',storm:'Momaqaldiroq',feels:'His qilinadi',humidity:'Namlik',wind:'Shamol',location:'Sizning joylashuvingiz',tashkent:'Toshkent · taxminiy prognoz'}
+ uz:{timerTitle:'Sekundomer',weatherTitle:'Yaqin atrofdagi ob-havo',languageLabel:'Til',start:'Boshlash',stop:'To‘xtatish',resume:'Davom etish',reset:'Qayta tiklash',settingsTitle:'MeClock sozlamalari',wallLabel:'Fon rasmlari — uslubni tanlang',fontLabel:'Raqamlar uslubi',timeLabel:'Soat vaqtini o‘zgartirish',apply:'Vaqtni o‘rnatish',real:'Haqiqiy vaqt',note:'Bu faqat MeClock ichidagi vaqtni o‘zgartiradi, qurilma soatini emas.',weatherLoading:'Ob-havo yuklanmoqda…',weatherPermission:'Mahalliy ob-havo uchun joylashuvga ruxsat bering.',weatherFail:'Ob-havoni yuklab bo‘lmadi',weatherInternet:'Internet aloqasini tekshiring.',clear:'Ochiq',mostly:'Asosan ochiq',partly:'O‘zgaruvchan bulutli',cloudy:'Bulutli',fog:'Tuman',drizzle:'Mayda yomg‘ir',rain:'Yomg‘ir',snow:'Qor',storm:'Momaqaldiroq',feels:'His qilinadi',humidity:'Namlik',wind:'Shamol',location:'Sizning joylashuvingiz',tashkent:'Toshkent · taxminiy prognoz'},
+ es:{timerTitle:'Cronómetro',weatherTitle:'Clima cercano',languageLabel:'Idioma',start:'Iniciar',stop:'Pausar',resume:'Continuar',reset:'Reiniciar',settingsTitle:'Ajustes de MeClock',wallLabel:'Fondos — elige un estilo',fontLabel:'Estilo de números',timeLabel:'Cambiar la hora',apply:'Establecer hora',real:'Usar hora real',note:'Esto cambia solo la hora mostrada en MeClock, no la del dispositivo.',weatherLoading:'Cargando el clima…',weatherPermission:'Permite el acceso a la ubicación para el pronóstico local.',weatherFail:'No se pudo cargar el clima',weatherInternet:'Comprueba tu conexión a internet.',clear:'Despejado',mostly:'Mayormente despejado',partly:'Parcialmente nublado',cloudy:'Nublado',fog:'Niebla',drizzle:'Llovizna',rain:'Lluvia',snow:'Nieve',storm:'Tormenta',feels:'Sensación térmica',humidity:'Humedad',wind:'Viento',location:'Tu ubicación',tashkent:'Taskent · pronóstico aproximado'},
+ de:{timerTitle:'Stoppuhr',weatherTitle:'Wetter in der Nähe',languageLabel:'Sprache',start:'Start',stop:'Pause',resume:'Fortsetzen',reset:'Zurücksetzen',settingsTitle:'MeClock-Einstellungen',wallLabel:'Hintergründe — Stil wählen',fontLabel:'Ziffernstil',timeLabel:'Uhrzeit ändern',apply:'Zeit einstellen',real:'Echte Zeit verwenden',note:'Dies ändert nur die in MeClock angezeigte Zeit, nicht die Geräteuhr.',weatherLoading:'Wetter wird geladen…',weatherPermission:'Standortzugriff für eine lokale Vorhersage erlauben.',weatherFail:'Wetter konnte nicht geladen werden',weatherInternet:'Bitte Internetverbindung prüfen.',clear:'Klar',mostly:'Überwiegend klar',partly:'Teilweise bewölkt',cloudy:'Bewölkt',fog:'Nebel',drizzle:'Nieselregen',rain:'Regen',snow:'Schnee',storm:'Gewitter',feels:'Gefühlt',humidity:'Luftfeuchtigkeit',wind:'Wind',location:'Dein Standort',tashkent:'Taschkent · ungefähre Vorhersage'},
+ tr:{timerTitle:'Kronometre',weatherTitle:'Yakındaki hava durumu',languageLabel:'Dil',start:'Başlat',stop:'Duraklat',resume:'Devam et',reset:'Sıfırla',settingsTitle:'MeClock Ayarları',wallLabel:'Duvar kâğıtları — stil seç',fontLabel:'Rakam stili',timeLabel:'Saati değiştir',apply:'Saati ayarla',real:'Gerçek saate dön',note:'Bu ayar yalnızca MeClock içindeki saati değiştirir, cihaz saatini değiştirmez.',weatherLoading:'Hava durumu yükleniyor…',weatherPermission:'Yerel tahmin için konum erişimine izin ver.',weatherFail:'Hava durumu yüklenemedi',weatherInternet:'İnternet bağlantını kontrol et.',clear:'Açık',mostly:'Çoğunlukla açık',partly:'Parçalı bulutlu',cloudy:'Bulutlu',fog:'Sis',drizzle:'Çiseleme',rain:'Yağmur',snow:'Kar',storm:'Fırtına',feels:'Hissedilen',humidity:'Nem',wind:'Rüzgâr',location:'Konumun',tashkent:'Taşkent · yaklaşık tahmin'},
+ fr:{timerTitle:'Chronomètre',weatherTitle:'Météo à proximité',languageLabel:'Langue',start:'Démarrer',stop:'Pause',resume:'Reprendre',reset:'Réinitialiser',settingsTitle:'Paramètres MeClock',wallLabel:'Fonds — choisissez un style',fontLabel:'Style des chiffres',timeLabel:'Modifier l’heure',apply:'Définir l’heure',real:'Heure réelle',note:'Cela modifie uniquement l’heure affichée dans MeClock, pas celle de votre appareil.',weatherLoading:'Chargement de la météo…',weatherPermission:'Autorisez la localisation pour obtenir la météo locale.',weatherFail:'Impossible de charger la météo',weatherInternet:'Vérifiez votre connexion Internet.',clear:'Dégagé',mostly:'Généralement dégagé',partly:'Partiellement nuageux',cloudy:'Couvert',fog:'Brouillard',drizzle:'Bruine',rain:'Pluie',snow:'Neige',storm:'Orage',feels:'Ressenti',humidity:'Humidité',wind:'Vent',location:'Votre position',tashkent:'Tachkent · prévision approximative'},
+ ar:{timerTitle:'ساعة الإيقاف',weatherTitle:'الطقس القريب',languageLabel:'اللغة',start:'ابدأ',stop:'إيقاف مؤقت',resume:'متابعة',reset:'إعادة ضبط',settingsTitle:'إعدادات MeClock',wallLabel:'الخلفيات — اختر نمطاً',fontLabel:'نمط الأرقام',timeLabel:'تغيير وقت الساعة',apply:'ضبط الوقت',real:'العودة إلى الوقت الحقيقي',note:'يغيّر هذا وقت العرض داخل MeClock فقط، ولا يغيّر ساعة الجهاز.',weatherLoading:'جارٍ تحميل الطقس…',weatherPermission:'اسمح بالوصول إلى الموقع للحصول على توقعات محلية.',weatherFail:'تعذر تحميل الطقس',weatherInternet:'تحقق من اتصال الإنترنت.',clear:'صافٍ',mostly:'صافٍ غالباً',partly:'غائم جزئياً',cloudy:'غائم',fog:'ضباب',drizzle:'رذاذ',rain:'مطر',snow:'ثلج',storm:'عاصفة رعدية',feels:'المحسوس',humidity:'الرطوبة',wind:'الرياح',location:'موقعك',tashkent:'طشقند · توقع تقريبي'}
 };
 let currentLanguage='ru';
 function tr(key){return translations[currentLanguage][key]||translations.ru[key]||key}
@@ -188,18 +201,65 @@ function tick(){
  const d=new Date(Date.now()+offset),p=n=>String(n).padStart(2,'0');
  const str=`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
  $('clock').textContent=str;
- $('date').textContent=new Intl.DateTimeFormat(currentLanguage==='uz'?'uz-UZ':currentLanguage==='en'?'en-US':'ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
+ const dateLocales={ru:'ru-RU',en:'en-US',uz:'uz-UZ',es:'es-ES',de:'de-DE',tr:'tr-TR',fr:'fr-FR',ar:'ar'};
+ $('date').textContent=new Intl.DateTimeFormat(dateLocales[currentLanguage]||'ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
 }
 tick();setInterval(tick,250);
 function swRender(){let t=elapsed+(running?performance.now()-swStart:0),cs=Math.floor(t/10)%100,s=Math.floor(t/1000)%60,m=Math.floor(t/60000);$('stopwatch').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(cs).padStart(2,'0')}`}
 $('startStop').onclick=()=>{running=!running;if(running){swStart=performance.now();$('startStop').textContent=tr('stop');swTimer=setInterval(swRender,30)}else{elapsed+=performance.now()-swStart;clearInterval(swTimer);$('startStop').textContent=tr('resume');swRender()}};
 $('reset').onclick=()=>{running=false;clearInterval(swTimer);elapsed=0;$('startStop').textContent=tr('start');swRender()};
 $('settingsBtn').onclick=()=>{$('settingsBtn').classList.toggle('open');$('settings').classList.toggle('show')};
-const walls={gta:'radial-gradient(circle at 75% 20%,#ffb34a 0,transparent 27%),linear-gradient(125deg,#1a2446,#a64b55 55%,#111827)',marvel:'radial-gradient(circle at 20% 20%,#c92745,transparent 35%),linear-gradient(135deg,#10142d,#5d172c,#090d19)',dusk:'linear-gradient(135deg,#f07845,#592b65 50%,#10182e)',dark:'linear-gradient(135deg,#05070c,#202a40)',aurora:'radial-gradient(ellipse at 20% 30%,#2a8d83,transparent 40%),linear-gradient(135deg,#0b1929,#30415c)',purple:'radial-gradient(circle at 75% 25%,#7553b5,transparent 35%),linear-gradient(135deg,#090b20,#332052)'};
-document.querySelectorAll('.wall').forEach(b=>b.onclick=()=>{document.body.style.backgroundImage=walls[b.dataset.wall]});
+const walls={
+ gta:'radial-gradient(circle at 75% 20%,#ffb34a 0,transparent 27%),linear-gradient(125deg,#1a2446,#a64b55 55%,#111827)',
+ marvel:'radial-gradient(circle at 20% 20%,#c92745,transparent 35%),linear-gradient(135deg,#10142d,#5d172c,#090d19)',
+ dusk:'linear-gradient(135deg,#f07845,#592b65 50%,#10182e)',
+ dark:'linear-gradient(135deg,#05070c,#202a40)',
+ aurora:'radial-gradient(ellipse at 20% 30%,#2a8d83,transparent 40%),linear-gradient(135deg,#0b1929,#30415c)',
+ purple:'radial-gradient(circle at 75% 25%,#7553b5,transparent 35%),linear-gradient(135deg,#090b20,#332052)',
+ ocean:'radial-gradient(circle at 20% 20%,#21d4fd,transparent 32%),linear-gradient(135deg,#05364a,#071a36 65%,#020b18)',
+ sunset:'radial-gradient(circle at 70% 20%,#ffd28b,transparent 24%),linear-gradient(140deg,#f58a56,#9b4774 58%,#25204a)',
+ rose:'radial-gradient(circle at 75% 20%,#ffc1df,transparent 28%),linear-gradient(135deg,#50253f,#b85d8e 55%,#23152f)',
+ emerald:'radial-gradient(circle at 15% 25%,#b4f28c,transparent 30%),linear-gradient(135deg,#073b35,#126a58 55%,#092323)',
+ synth:'radial-gradient(circle at 50% 15%,#ff66bd,transparent 24%),linear-gradient(160deg,#27165c,#8c2f9e 55%,#10132e)',
+ ice:'radial-gradient(circle at 80% 25%,#ffffff,transparent 23%),linear-gradient(135deg,#b7d8ee,#6b91b7 52%,#273e68)',
+ forest:'radial-gradient(circle at 20% 25%,#b6d98e,transparent 28%),linear-gradient(145deg,#133e2b,#234b50 60%,#091d20)',
+ volcano:'radial-gradient(circle at 74% 18%,#ffd17a,transparent 23%),linear-gradient(135deg,#451b25,#a54236 55%,#1c1424)',
+ silver:'radial-gradient(circle at 70% 18%,#fff,transparent 22%),linear-gradient(135deg,#c5cbd5,#748196 55%,#2d3748)',
+ bluehour:'radial-gradient(circle at 25% 10%,#8ac7ef,transparent 24%),linear-gradient(135deg,#071b4c,#204f89 58%,#0a122b)',
+ lavender:'radial-gradient(circle at 80% 18%,#f6dcff,transparent 24%),linear-gradient(135deg,#554179,#8e74b5 55%,#211a39)',
+ desert:'radial-gradient(circle at 72% 20%,#ffe0a0,transparent 25%),linear-gradient(140deg,#e3a65a,#a56a43 55%,#493249)'
+};
+document.querySelectorAll('.wall').forEach(b=>{
+ const bg=walls[b.dataset.wall];
+ if(bg)b.onclick=()=>{document.body.style.backgroundImage=bg};
+});
 $('wallUpload').onchange=e=>{const f=e.target.files[0];if(f)document.body.style.backgroundImage=`url("${URL.createObjectURL(f)}")`};
-const fonts={modern:'Inter,system-ui,sans-serif',classic:'Georgia,serif',mono:'"Courier New",monospace',rounded:'"Trebuchet MS",sans-serif',thin:'"Helvetica Neue",sans-serif'};
-$('fontStyle').onchange=e=>{$('clock').style.fontFamily=fonts[e.target.value];$('clock').style.fontWeight=e.target.value==='thin'?'200':e.target.value==='classic'?'400':'300'};
+const fonts={
+ modern:{family:'Inter,system-ui,sans-serif',weight:'300',spacing:'-.085em'},
+ classic:{family:'Georgia,serif',weight:'400',spacing:'-.045em'},
+ mono:{family:'"Courier New",monospace',weight:'400',spacing:'-.035em'},
+ rounded:{family:'"Trebuchet MS",sans-serif',weight:'400',spacing:'-.055em'},
+ thin:{family:'"Helvetica Neue",Arial,sans-serif',weight:'200',spacing:'-.09em'},
+ serif:{family:'"Palatino Linotype",Palatino,Georgia,serif',weight:'400',spacing:'-.04em'},
+ digital:{family:'"Digital-7","DS-Digital","Courier New",monospace',weight:'500',spacing:'.015em'},
+ pixel:{family:'"Lucida Console",Monaco,monospace',weight:'700',spacing:'-.025em'},
+ futuristic:{family:'"Orbitron","Eurostile",system-ui,sans-serif',weight:'500',spacing:'-.065em'},
+ bold:{family:'"Arial Black",Arial,sans-serif',weight:'800',spacing:'-.06em'},
+ minimal:{family:'"Helvetica Neue",Arial,sans-serif',weight:'300',spacing:'-.07em'},
+ soft:{family:'"Trebuchet MS",Verdana,sans-serif',weight:'300',spacing:'-.045em'},
+ terminal:{family:'Consolas,"Lucida Console",monospace',weight:'500',spacing:'.01em'},
+ typewriter:{family:'"Courier New",Courier,monospace',weight:'400',spacing:'-.02em'},
+ wide:{family:'Impact,"Arial Narrow",sans-serif',weight:'400',spacing:'.015em'}
+};
+function applyClockFont(name){
+ const style=fonts[name]||fonts.modern;
+ const clock=$('clock');
+ clock.style.fontFamily=style.family;
+ clock.style.fontWeight=style.weight;
+ clock.style.letterSpacing=style.spacing;
+}
+$('fontStyle').onchange=e=>applyClockFont(e.target.value);
+applyClockFont($('fontStyle').value);
 $('applyTime').onclick=()=>{let h=Number($('hour').value),m=Number($('minute').value);if(Number.isInteger(h)&&h>=0&&h<=23&&Number.isInteger(m)&&m>=0&&m<=59){let d=new Date();d.setHours(h,m,0,0);offset=d.getTime()-Date.now();tick()}else alert('Введи часы от 0 до 23 и минуты от 0 до 59.')};
 $('realTime').onclick=()=>{offset=0;$('hour').value='';$('minute').value='';tick()};
 const weatherCodes={0:['☀️','clear'],1:['🌤️','mostly'],2:['⛅','partly'],3:['☁️','cloudy'],45:['🌫️','fog'],48:['🌫️','fog'],51:['🌦️','drizzle'],61:['🌧️','rain'],71:['🌨️','snow'],80:['🌦️','rain'],95:['⛈️','storm']};
