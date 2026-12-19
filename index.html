@@ -38,6 +38,26 @@ main{width:min(1200px,94vw);height:calc(100vh - 125px);min-height:560px;margin:0
 .note{font-size:11px;color:var(--muted);line-height:1.5}
 footer{text-align:center;color:#aab4ce;font-size:11px;padding:0 15px 25px}
 @media(max-width:800px){main{height:auto;min-height:calc(100vh - 100px);display:flex;flex-direction:column;gap:14px;padding:10px 0 24px}.clock{position:relative;left:auto;top:auto;transform:none;order:0;padding:32px 5px;margin:4vh 0 5vh}.panel{position:relative;left:auto;right:auto;bottom:auto;width:100%;min-height:unset}.weather-panel{order:1}.timer-panel{order:2}.time{font-size:clamp(64px,18vw,100px)}.top{padding:0 18px}.settings{right:16px;top:78px}}
+/* MeClock macOS refresh */
+:root{color-scheme:dark;--fg:#f5f7ff;--muted:#aebbd2;--glass:rgba(19,27,46,.48);--line:rgba(255,255,255,.19)}
+body{background-image:radial-gradient(ellipse at 50% 0%,#344c78 0,transparent 48%),linear-gradient(145deg,#080d19,#111b31 55%,#090d18);background-attachment:fixed}
+body:before{background:radial-gradient(ellipse at 50% 42%,rgba(94,126,190,.13),transparent 58%),linear-gradient(120deg,rgba(4,8,20,.42),rgba(4,8,20,.12))}
+.top{height:82px;padding:0 34px}.brand{font-size:21px;letter-spacing:-.045em;font-weight:750}.tag{font-size:10px;letter-spacing:.2em;margin-top:4px}
+.hex{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.09);box-shadow:0 8px 28px #0003}
+.hex:hover,.btn:hover,.wall:hover{background-color:rgba(255,255,255,.19);transform:translateY(-1px)}
+.panel,.settings{background:rgba(20,29,49,.48);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08)}
+.panel{border-radius:28px;padding:24px}.clock{top:40%;padding:28px 10px}
+.time{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;font-size:clamp(72px,11vw,132px);font-weight:220;letter-spacing:-.085em;text-shadow:0 12px 48px rgba(0,0,0,.3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.digit{animation:none;display:inline-block;transition:opacity .18s ease,transform .18s ease}
+.date{font-size:clamp(15px,1.8vw,19px);font-weight:450;color:#d9e2f5;letter-spacing:.025em}
+.side-title{font-size:10px;letter-spacing:.19em;font-weight:650}.stopwatch{font-variant-numeric:tabular-nums;font-weight:250;letter-spacing:-.045em}
+.btn{border-radius:999px;padding:10px 18px;background:rgba(255,255,255,.1);transition:background .2s,transform .2s}
+.btn.primary{background:linear-gradient(135deg,#6f9bff,#5575e8);border-color:transparent;box-shadow:0 5px 18px rgba(73,111,225,.25)}
+.weather-temp{font-weight:250;letter-spacing:-.05em}.settings{border-radius:26px}
+.setting select,.setting input[type=number]{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16);border-radius:13px}
+.wall{border-radius:13px;transition:transform .2s,filter .2s}footer{color:#9ba9c4;letter-spacing:.03em}
+@media(max-width:800px){.top{padding:0 20px}.clock{margin:2vh 0 3vh;padding:30px 2px}.time{font-size:clamp(58px,17vw,100px)}.panel{border-radius:23px}.settings{top:76px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -101,8 +121,8 @@ let offset=0,swStart=0,elapsed=0,running=false,swTimer=null;
 function tick(){
  const d=new Date(Date.now()+offset),p=n=>String(n).padStart(2,'0');
  const str=`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
- $('clock').innerHTML=[...str].map((c,i)=>`<span class="digit" style="animation-delay:${-(i%5)*.35}s">${c}</span>`).join('');
- $('date').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
+ $('clock').textContent=str;
+ $('date').textContent=new Intl.DateTimeFormat(currentLanguage==='uz'?'uz-UZ':currentLanguage==='en'?'en-US':'ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
 }
 tick();setInterval(tick,250);
 function swRender(){let t=elapsed+(running?performance.now()-swStart:0),cs=Math.floor(t/10)%100,s=Math.floor(t/1000)%60,m=Math.floor(t/60000);$('stopwatch').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(cs).padStart(2,'0')}`}
@@ -117,7 +137,7 @@ $('fontStyle').onchange=e=>{$('clock').style.fontFamily=fonts[e.target.value];$(
 $('applyTime').onclick=()=>{let h=Number($('hour').value),m=Number($('minute').value);if(Number.isInteger(h)&&h>=0&&h<=23&&Number.isInteger(m)&&m>=0&&m<=59){let d=new Date();d.setHours(h,m,0,0);offset=d.getTime()-Date.now();tick()}else alert('Введи часы от 0 до 23 и минуты от 0 до 59.')};
 $('realTime').onclick=()=>{offset=0;$('hour').value='';$('minute').value='';tick()};
 const weatherCodes={0:['☀️','clear'],1:['🌤️','mostly'],2:['⛅','partly'],3:['☁️','cloudy'],45:['🌫️','fog'],48:['🌫️','fog'],51:['🌦️','drizzle'],61:['🌧️','rain'],71:['🌨️','snow'],80:['🌦️','rain'],95:['⛈️','storm']};
-async function weather(lat,lon,label){try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`);if(!r.ok)throw Error();const j=await r.json(),c=j.current,[ico,desc]=weatherCodes[c.weather_code]||['🌡️','cloudy'];$('weatherIcon').textContent=ico;$('temperature').textContent=Math.round(c.temperature_2m)+'°C';$('weatherDesc').textContent=tr(desc);$('weatherMeta').innerHTML=`${label}<br>${tr('feels')} ${Math.round(c.apparent_temperature)}° · ${tr('humidity')} ${c.relative_humidity_2m}%<br>${tr('wind')} ${Math.round(c.wind_speed_10m)} km/h`}catch{$('weatherDesc').textContent='Не удалось загрузить погоду';$('weatherMeta').textContent='Проверь подключение к интернету.'}}
+async function weather(lat,lon,label){try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`);if(!r.ok)throw Error();const j=await r.json(),c=j.current,[ico,desc]=weatherCodes[c.weather_code]||['🌡️','cloudy'];$('weatherIcon').textContent=ico;$('temperature').textContent=Math.round(c.temperature_2m)+'°C';$('weatherDesc').textContent=tr(desc);$('weatherMeta').innerHTML=`${label}<br>${tr('feels')} ${Math.round(c.apparent_temperature)}° · ${tr('humidity')} ${c.relative_humidity_2m}%<br>${tr('wind')} ${Math.round(c.wind_speed_10m)} km/h`}catch{$('weatherDesc').textContent=tr('weatherFail');$('weatherMeta').textContent=tr('weatherInternet')}}
 if(navigator.geolocation){navigator.geolocation.getCurrentPosition(pos=>weather(pos.coords.latitude,pos.coords.longitude,tr('location')),()=>weather(41.2995,69.2401,tr('tashkent')),{timeout:7000})}else weather(41.2995,69.2401,tr('tashkent'));
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
