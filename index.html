@@ -8,7 +8,12 @@
 <meta name="description" content="MeClock — бесплатные онлайн-часы с секундомером и погодой. Настраивай обои, шрифты и язык прямо в браузере на телефоне, планшете или компьютере.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://iskanderch4.github.io/MeClock/">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/meclock-icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MeClock">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MeClock">
 <meta property="og:title" content="MeClock — онлайн-часы, секундомер и погода">
@@ -87,10 +92,14 @@ body:before{background:radial-gradient(ellipse at 50% 42%,rgba(94,126,190,.13),t
 .seo-content h1{font-size:clamp(18px,2vw,23px);font-weight:550;letter-spacing:-.02em;color:#e0e8f8;margin:12px 0 8px}
 .seo-content p{font-size:13px;line-height:1.7;margin:6px 0}
 @media(max-width:800px){.seo-content{margin-bottom:18px}.seo-content p{font-size:12px}}
+.top-actions{display:flex;align-items:center;gap:12px}
+.install-btn{border:1px solid rgba(170,195,255,.42);border-radius:999px;padding:11px 17px;background:linear-gradient(135deg,#668cf3,#526ed5);color:#fff;font-size:13px;font-weight:650;box-shadow:0 6px 22px rgba(73,111,225,.22)}
+.install-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+@media(max-width:520px){.top{padding:0 14px}.top-actions{gap:8px}.install-btn{font-size:11px;padding:10px 12px}}
 </style>
 </head>
 <body>
-<header class="top"><div><div class="brand">MeClock</div><div class="tag">TIME · WEATHER · MOMENTS</div></div><button class="hex" id="settingsBtn" aria-label="Настройки">⬡</button></header>
+<header class="top"><div><div class="brand">MeClock</div><div class="tag">TIME · WEATHER · MOMENTS</div></div><div class="top-actions"><button class="install-btn" id="installBtn" type="button" hidden>Установить приложение</button><button class="hex" id="settingsBtn" aria-label="Настройки">⬡</button></div></header>
 <main>
 <section class="panel timer-panel">
  <div class="side-title" data-i18n="timerTitle">Секундомер</div>
@@ -127,6 +136,28 @@ body:before{background:radial-gradient(ellipse at 50% 42%,rgba(94,126,190,.13),t
 <footer>MeClock · Онлайн-часы, секундомер и погода</footer>
 <script>
 const $=id=>document.getElementById(id);
+
+let deferredInstallPrompt=null;
+const installButton=$('installBtn');
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ if(installButton)installButton.hidden=false;
+});
+if(installButton){
+ installButton.addEventListener('click',async()=>{
+  if(!deferredInstallPrompt)return;
+  const promptEvent=deferredInstallPrompt;
+  deferredInstallPrompt=null;
+  await promptEvent.prompt();
+  const choice=await promptEvent.userChoice;
+  if(choice.outcome==='accepted')installButton.hidden=true;
+ });
+}
+window.addEventListener('appinstalled',()=>{
+ if(installButton)installButton.hidden=true;
+ deferredInstallPrompt=null;
+});
 
 const translations={
  ru:{timerTitle:'Секундомер',weatherTitle:'Погода рядом',languageLabel:'Язык',start:'Старт',stop:'Стоп',resume:'Продолжить',reset:'Сброс',settingsTitle:'Настройки MeClock',wallLabel:'Обои — выбери стиль',fontLabel:'Стиль цифр',timeLabel:'Изменить время на часах',apply:'Установить время',real:'Вернуть настоящее',note:'Настройка времени меняет только отображение в MeClock, а не системные часы устройства.',weatherLoading:'Определяем погоду…',weatherPermission:'Разреши доступ к местоположению для точного прогноза.',weatherFail:'Не удалось загрузить погоду',weatherInternet:'Проверь подключение к интернету.',clear:'Ясно',mostly:'Преимущественно ясно',partly:'Переменная облачность',cloudy:'Пасмурно',fog:'Туман',drizzle:'Лёгкая морось',rain:'Дождь',snow:'Снег',storm:'Гроза',feels:'Ощущается как',humidity:'Влажность',wind:'Ветер',location:'Твоё местоположение',tashkent:'Ташкент · примерный прогноз'},
