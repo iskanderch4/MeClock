@@ -3,7 +3,9 @@ const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/meclock-icon.svg'
+  './icons/meclock-icon.svg',
+  './icons/meclock-192.png',
+  './icons/meclock-512.png'
 ];
 
 self.addEventListener('install', event => {
