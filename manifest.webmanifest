@@ -1,9 +1,34 @@
 {
-  "name": "MeClock",
+  "id": "./",
+  "name": "MeClock — часы, секундомер и погода",
   "short_name": "MeClock",
+  "description": "Онлайн-часы с секундомером, погодой и настройками оформления.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
   "background_color": "#090d19",
   "theme_color": "#090d19",
-  "icons": []
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icons/meclock-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/meclock-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
 }
