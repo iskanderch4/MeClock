@@ -216,11 +216,11 @@ main{
   filter:drop-shadow(0 14px 34px rgba(0,0,0,.14));
 }
 .time{
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif!important;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;
   font-size:clamp(82px,11.8vw,150px);
   line-height:1;
-  font-weight:230!important;
-  letter-spacing:-.095em!important;
+  font-weight:230;
+  letter-spacing:-.095em;
   font-variant-numeric:tabular-nums;
   text-shadow:0 8px 42px rgba(0,0,0,.24),0 0 1px rgba(255,255,255,.25);
   font-feature-settings:"tnum";
@@ -533,14 +533,19 @@ const fonts={
  wide:{family:'Impact,"Arial Narrow",sans-serif',weight:'400',spacing:'.015em'}
 };
 function applyClockFont(name){
- const style=fonts[name]||fonts.modern;
+ const selected=fonts[name]?name:'modern';
+ const style=fonts[selected];
  const clock=$('clock');
  clock.style.fontFamily=style.family;
  clock.style.fontWeight=style.weight;
  clock.style.letterSpacing=style.spacing;
+ $('fontStyle').value=selected;
+ try{localStorage.setItem('meclock-font',selected)}catch{}
 }
-$('fontStyle').onchange=e=>applyClockFont(e.target.value);
-applyClockFont($('fontStyle').value);
+let savedFont='modern';
+try{savedFont=localStorage.getItem('meclock-font')||'modern'}catch{}
+$('fontStyle').addEventListener('change',e=>applyClockFont(e.target.value));
+applyClockFont(savedFont);
 $('applyTime').onclick=()=>{let h=Number($('hour').value),m=Number($('minute').value);if(Number.isInteger(h)&&h>=0&&h<=23&&Number.isInteger(m)&&m>=0&&m<=59){let d=new Date();d.setHours(h,m,0,0);offset=d.getTime()-Date.now();tick()}else alert('Введи часы от 0 до 23 и минуты от 0 до 59.')};
 $('realTime').onclick=()=>{offset=0;$('hour').value='';$('minute').value='';tick()};
 const weatherCodes={0:['☀️','clear'],1:['🌤️','mostly'],2:['⛅','partly'],3:['☁️','cloudy'],45:['🌫️','fog'],48:['🌫️','fog'],51:['🌦️','drizzle'],61:['🌧️','rain'],71:['🌨️','snow'],80:['🌦️','rain'],95:['⛈️','storm']};
